@@ -107,6 +107,11 @@ def load_att_tab(gid):
     return pd.read_csv(url, header=None, dtype=str).fillna("")
 
 
+def _is_day_number(s):
+    """True for a calendar day cell: digits forming a number 1-31."""
+    return s.isdigit() and 1 <= int(s) <= 31
+
+
 def att_month_weeks(df):
     """Parse a calendar month tab into weeks of (day_number, [notes]) cells."""
     rows = df.values.tolist()
@@ -114,11 +119,12 @@ def att_month_weeks(df):
     i, n = 0, len(rows)
     while i < n:
         cells = [str(c).strip() for c in rows[i]]
-        if sum(c.isdigit() for c in cells) >= 3:
+        nonempty = [c for c in cells if c]
+        if nonempty and all(_is_day_number(c) for c in nonempty):
             week = []
             for col in range(7):
                 c = cells[col] if col < len(cells) else ""
-                if c.isdigit():
+                if _is_day_number(c):
                     notes = []
                     for r in rows[i + 1 : i + 5]:
                         if col < len(r):
