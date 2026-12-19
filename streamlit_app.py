@@ -107,11 +107,6 @@ def load_att_tab(gid):
     return pd.read_csv(url, header=None, dtype=str).fillna("")
 
 
-def _is_day_number(s):
-    """True for a calendar day cell: digits forming a number 1-31."""
-    return s.isdigit() and 1 <= int(s) <= 31
-
-
 def att_month_weeks(df):
     """Parse a calendar month tab into weeks of (day_number, [notes]) cells."""
     rows = df.values.tolist()
@@ -119,12 +114,11 @@ def att_month_weeks(df):
     i, n = 0, len(rows)
     while i < n:
         cells = [str(c).strip() for c in rows[i]]
-        nonempty = [c for c in cells if c]
-        if nonempty and all(_is_day_number(c) for c in nonempty):
+        if sum(c.isdigit() for c in cells) >= 3:
             week = []
             for col in range(7):
                 c = cells[col] if col < len(cells) else ""
-                if _is_day_number(c):
+                if c.isdigit():
                     notes = []
                     for r in rows[i + 1 : i + 5]:
                         if col < len(r):
@@ -235,6 +229,20 @@ def sort_by_time(df):
 st.set_page_config(page_title="Gaffney Service Dispatch", page_icon="🧰", layout="wide")
 st.title("🧰 Gaffney Service Dispatch")
 st.caption("Live from the Dispatch workbook. Read-only - all edits happen in the Google Sheet.")
+
+st.markdown(
+    """
+    <div style="background:#B45309;color:#FFF7ED;border-radius:8px;padding:12px 16px;margin-bottom:16px;">
+      <div style="font-size:16px;font-weight:800;letter-spacing:.2px;">📣 SERVICE MEETING — Wednesday 12/23</div>
+      <div style="margin-top:8px;font-size:13.5px;font-weight:600;line-height:1.65;">
+        <div>4:15 PM — Technicians</div>
+        <div>4:45 PM — Service Advisors &amp; Technicians</div>
+        <div>5:00 PM — Service Advisors</div>
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ---- Call Outs and Time Off (today, from the Attendance Calendar) ----
 st.markdown("### Call Outs and Time Off")
