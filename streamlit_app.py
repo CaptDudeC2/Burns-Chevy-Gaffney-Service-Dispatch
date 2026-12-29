@@ -232,8 +232,8 @@ st.caption("Live from the Dispatch workbook. Read-only - all edits happen in the
 
 st.markdown(
     """
-    <div style="background:#B45309;color:#FFF7ED;border-radius:8px;padding:12px 16px;margin-bottom:16px;">
-      <div style="font-size:16px;font-weight:800;letter-spacing:.2px;">📣 SERVICE MEETING MOVED TO NEXT TUESDAY 12/29/2026</div>
+    <div style="background:#B91C1C;color:#FFF7ED;border-radius:8px;padding:12px 16px;margin-bottom:16px;">
+      <div style="font-size:16px;font-weight:800;letter-spacing:.2px;">📣 SERVICE MEETING TODAY</div>
       <div style="margin-top:8px;font-size:13.5px;font-weight:600;line-height:1.65;">
         <div>4:15 PM — Technicians</div>
         <div>4:45 PM — Service Advisors &amp; Technicians</div>
