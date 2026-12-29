@@ -230,20 +230,6 @@ st.set_page_config(page_title="Gaffney Service Dispatch", page_icon="🧰", layo
 st.title("🧰 Gaffney Service Dispatch")
 st.caption("Live from the Dispatch workbook. Read-only - all edits happen in the Google Sheet.")
 
-st.markdown(
-    """
-    <div style="background:#B91C1C;color:#FFF7ED;border-radius:8px;padding:12px 16px;margin-bottom:16px;">
-      <div style="font-size:16px;font-weight:800;letter-spacing:.2px;">📣 SERVICE MEETING TODAY</div>
-      <div style="margin-top:8px;font-size:13.5px;font-weight:600;line-height:1.65;">
-        <div>4:00 PM — Technicians</div>
-        <div>4:30 PM — Service Advisors &amp; Technicians</div>
-        <div>4:45 PM — Service Advisors</div>
-      </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
 # ---- Call Outs and Time Off (today, from the Attendance Calendar) ----
 st.markdown("### Call Outs and Time Off")
 try:
