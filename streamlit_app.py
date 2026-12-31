@@ -124,7 +124,15 @@ def att_month_weeks(df):
                         if col < len(r):
                             v = str(r[col]).strip()
                             if v:
-                                notes.append(v)
+                                # A day cell may hold several lines in one
+                                # cell (e.g. "New Year's Eve\nDaniel Estrada
+                                # Off\nBrad Lotze Off") — each line is its
+                                # own note.
+                                notes.extend(
+                                    line.strip()
+                                    for line in v.split("\n")
+                                    if line.strip()
+                                )
                     week.append((int(c), notes))
                 else:
                     week.append(None)
